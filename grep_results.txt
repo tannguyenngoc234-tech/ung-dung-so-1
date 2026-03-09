@@ -1,0 +1,170 @@
+node_modules/node-fetch/src/body.js:import Blob from 'fetch-blob';
+node_modules/node-fetch/src/body.js:import {FetchError} from './errors/fetch-error.js';
+node_modules/node-fetch/src/body.js: * Ref: https://fetch.spec.whatwg.org/#body
+node_modules/node-fetch/src/body.js:					new FetchError(`Invalid response body while trying to fetch ${this.url}: ${error_.message}`, 'system', error_);
+node_modules/node-fetch/src/body.js:Body.prototype.buffer = deprecate(Body.prototype.buffer, 'Please use \'response.arrayBuffer()\' instead of \'response.buffer()\'', 'node-fetch#buffer');
+node_modules/node-fetch/src/body.js:		'https://github.com/node-fetch/node-fetch/issues/1000 (response)')}
+node_modules/node-fetch/src/body.js: * Ref: https://fetch.spec.whatwg.org/#concept-body-consume-body
+node_modules/node-fetch/src/body.js:		const error_ = error instanceof FetchBaseError ? error : new FetchError(`Invalid response body while trying to fetch ${data.url}: ${error.message}`, 'system', error);
+node_modules/node-fetch/src/body.js:		throw new FetchError(`Premature close of server response while trying to fetch ${data.url}`);
+node_modules/node-fetch/src/body.js:	'https://github.com/node-fetch/node-fetch/issues/1167'
+node_modules/node-fetch/src/body.js: * https://fetch.spec.whatwg.org/#concept-bodyinit-extract
+node_modules/node-fetch/src/body.js: * ref: https://fetch.spec.whatwg.org/#concept-body-total-bytes
+node_modules/node-fetch/src/utils/is.js: * ref: https://github.com/node-fetch/node-fetch/issues/296#issuecomment-307598143
+node_modules/node-fetch/src/utils/multipart-parser.js:import {File} from 'fetch-blob/from.js';
+node_modules/node-fetch/src/utils/multipart-parser.js:		throw new TypeError('Failed to fetch');
+node_modules/node-fetch/src/headers.js:	 * Node-fetch non-spec method
+node_modules/node-fetch/src/index.js: * a request API compatible with window.fetch
+node_modules/node-fetch/src/index.js: * All spec algorithm step numbers are based on https://fetch.spec.whatwg.org/commit-snapshots/ae716822cb3a61843226cd090eefc6589446c1d2/.
+node_modules/node-fetch/src/index.js:import {FetchError} from './errors/fetch-error.js';
+node_modules/node-fetch/src/index.js:} from 'fetch-blob/from.js';
+node_modules/node-fetch/src/index.js:export default async function fetch(url, options_) {
+node_modules/node-fetch/src/index.js:			throw new TypeError(`node-fetch cannot load ${url}. URL scheme "${parsedURL.protocol.replace(/:$/, '')}" is not supported.`);
+node_modules/node-fetch/src/index.js:		// Wrap http.request into fetch
+node_modules/node-fetch/src/index.js:			// HTTP fetch step 5
+node_modules/node-fetch/src/index.js:				// HTTP fetch step 5.2
+node_modules/node-fetch/src/index.js:				// HTTP fetch step 5.3
+node_modules/node-fetch/src/index.js:				// HTTP fetch step 5.5
+node_modules/node-fetch/src/index.js:						// HTTP-redirect fetch step 2
+node_modules/node-fetch/src/index.js:						// HTTP-redirect fetch step 5
+node_modules/node-fetch/src/index.js:						// HTTP-redirect fetch step 6 (counter increment)
+node_modules/node-fetch/src/index.js:						// HTTP-redirect fetch step 9
+node_modules/node-fetch/src/index.js:						// HTTP-redirect fetch step 11
+node_modules/node-fetch/src/index.js:						// HTTP-redirect fetch step 14
+node_modules/node-fetch/src/index.js:						// HTTP-redirect fetch step 15
+node_modules/node-fetch/src/index.js:						resolve(fetch(new Request(locationURL, requestOptions)));
+node_modules/node-fetch/src/index.js:			// HTTP-network fetch step 12.1.1.3
+node_modules/node-fetch/src/index.js:			// HTTP-network fetch step 12.1.1.4: handle content codings
+node_modules/node-fetch/src/index.js:					// 'data' is never emitted. See https://github.com/node-fetch/node-fetch/pull/903
+node_modules/node-fetch/src/request.js: * All spec algorithm step numbers are based on https://fetch.spec.whatwg.org/commit-snapshots/ae716822cb3a61843226cd090eefc6589446c1d2/.
+node_modules/node-fetch/src/request.js:	'https://github.com/node-fetch/node-fetch/issues/1000 (request)');
+node_modules/node-fetch/src/request.js: * Ref: https://fetch.spec.whatwg.org/#request-class
+node_modules/node-fetch/src/request.js:		// Normalize input and force URL to be encoded as UTF-8 (https://github.com/node-fetch/node-fetch/issues/245)
+node_modules/node-fetch/src/request.js:		// Node-fetch-only options
+node_modules/node-fetch/src/request.js:		// Default is empty string per https://fetch.spec.whatwg.org/#concept-request-referrer-policy
+node_modules/node-fetch/src/request.js:	// https://fetch.spec.whatwg.org/#dom-request-referrer
+node_modules/node-fetch/src/request.js:	// HTTP-network-or-cache fetch steps 2.4-2.7
+node_modules/node-fetch/src/request.js:	// 4.1. Main fetch, step 2.6
+node_modules/node-fetch/src/request.js:	// 4.1. Main fetch, step 2.7
+node_modules/node-fetch/src/request.js:	// 4.5. HTTP-network-or-cache fetch, step 6.9
+node_modules/node-fetch/src/request.js:	// HTTP-network-or-cache fetch step 2.11
+node_modules/node-fetch/src/request.js:		headers.set('User-Agent', 'node-fetch');
+node_modules/node-fetch/src/request.js:	// HTTP-network-or-cache fetch step 2.15
+node_modules/node-fetch/src/request.js:	// HTTP-network fetch step 4.2
+node_modules/node-fetch/src/response.js: * Ref: https://fetch.spec.whatwg.org/#response-class
+node_modules/node-fetch/package.json:  "name": "node-fetch",
+node_modules/node-fetch/package.json:    "url": "https://github.com/node-fetch/node-fetch.git"
+node_modules/node-fetch/package.json:    "fetch",
+node_modules/node-fetch/package.json:    "url": "https://github.com/node-fetch/node-fetch/issues"
+node_modules/node-fetch/package.json:  "homepage": "https://github.com/node-fetch/node-fetch",
+node_modules/node-fetch/package.json:    "url": "https://opencollective.com/node-fetch"
+node_modules/node-fetch/package.json:    "fetch-blob": "^3.1.4",
+node_modules/node-fetch/README.md:	<a href="https://github.com/node-fetch/node-fetch/actions"><img src="https://github.com/node-fetch/node-fetch/workflows/CI/badge.svg?branch=master" alt="Build status"></a>
+node_modules/node-fetch/README.md:	<a href="https://coveralls.io/github/node-fetch/node-fetch"><img src="https://img.shields.io/coveralls/github/node-fetch/node-fetch" alt="Coverage status"></a>
+node_modules/node-fetch/README.md:	<a href="https://packagephobia.now.sh/result?p=node-fetch"><img src="https://badgen.net/packagephobia/install/node-fetch" alt="Current version"></a>
+node_modules/node-fetch/README.md:	<a href="https://www.npmjs.com/package/node-fetch"><img src="https://img.shields.io/npm/v/node-fetch" alt="Install size"></a>
+node_modules/node-fetch/README.md:	<a href="https://opencollective.com/node-fetch"><img src="https://opencollective.com/node-fetch/donate/button.png?color=blue" alt="Open Collective"></a>
+node_modules/node-fetch/README.md:**You might be looking for the [v2 docs](https://github.com/node-fetch/node-fetch/tree/2.x#readme)**
+node_modules/node-fetch/README.md:- [Difference from client-side fetch](#difference-from-client-side-fetch)
+node_modules/node-fetch/README.md:	- [fetch(url[, options])](#fetchurl-options)
+node_modules/node-fetch/README.md:	- [Class: FetchError](#class-fetcherror)
+node_modules/node-fetch/README.md:Instead of implementing `XMLHttpRequest` in Node.js to run browser-specific [Fetch polyfill](https://github.com/github/fetch), why not go from native `http` to `fetch` API directly? Hence, `node-fetch`, minimal code for a `window.fetch` compatible API on Node.js runtime.
+node_modules/node-fetch/README.md:See Jason Miller's [isomorphic-unfetch](https://www.npmjs.com/package/isomorphic-unfetch) or Leonardo Quixada's [cross-fetch](https://github.com/lquixada/cross-fetch) for isomorphic usage (exports `node-fetch` for server-side, `whatwg-fetch` for client-side).
+node_modules/node-fetch/README.md:- Stay consistent with `window.fetch` API.
+node_modules/node-fetch/README.md:- Make conscious trade-off when following [WHATWG fetch spec][whatwg-fetch] and [stream spec](https://streams.spec.whatwg.org/) implementation details, document known differences.
+node_modules/node-fetch/README.md:## Difference from client-side fetch
+node_modules/node-fetch/README.md:- If you happen to use a missing feature that `window.fetch` offers, feel free to open an issue.
+node_modules/node-fetch/README.md:npm install node-fetch
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:`node-fetch` from v3 is an ESM-only module - you are not able to import it with `require()`.
+node_modules/node-fetch/README.md:npm install node-fetch@2
+node_modules/node-fetch/README.md:Alternatively, you can use the async `import()` function from CommonJS to load `node-fetch` asynchronously:
+node_modules/node-fetch/README.md:const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
+node_modules/node-fetch/README.md:To use `fetch()` without importing it, you can patch the `global` object in node:
+node_modules/node-fetch/README.md:// fetch-polyfill.js
+node_modules/node-fetch/README.md:import fetch, {
+node_modules/node-fetch/README.md:} from 'node-fetch'
+node_modules/node-fetch/README.md:if (!globalThis.fetch) {
+node_modules/node-fetch/README.md:  globalThis.fetch = fetch
+node_modules/node-fetch/README.md:import './fetch-polyfill'
+node_modules/node-fetch/README.md:Using an old version of node-fetch? Check out the following files:
+node_modules/node-fetch/README.md:- [Changelog](https://github.com/node-fetch/node-fetch/releases)
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://github.com/');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://api.github.com/users/github');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://httpbin.org/post', {method: 'POST', body: 'a=1'});
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://httpbin.org/post', {
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://httpbin.org/post', {method: 'POST', body: params});
+node_modules/node-fetch/README.md:Wrapping the fetch function into a `try/catch` block will catch _all_ exceptions, such as errors originating from node core libraries, like network errors, and operational errors which are instances of FetchError. See the [error handling document][error-handling.md] for more details.
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:	await fetch('https://domain.invalid/');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://httpbin.org/status/400');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://github.githubassets.com/images/modules/logos_page/Octocat.png');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://httpbin.org/stream/3');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:	const response = await fetch('https://httpbin.org/stream/3');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://github.com/');
+node_modules/node-fetch/README.md:Unlike browsers, you can access raw `Set-Cookie` headers manually using `Headers.raw()`. This is a `node-fetch` only API.
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://example.com');
+node_modules/node-fetch/README.md:import fetch, {
+node_modules/node-fetch/README.md:} from 'node-fetch'
+node_modules/node-fetch/README.md:const response = await fetch(url, { method: 'POST', body: blob })
+node_modules/node-fetch/README.md:node-fetch comes with a spec-compliant [FormData] implementations for posting
+node_modules/node-fetch/README.md:import fetch, { FormData, File, fileFrom } from 'node-fetch'
+node_modules/node-fetch/README.md:const response = await fetch(httpbin, { method: 'POST', body: formData })
+node_modules/node-fetch/README.md:import fetch, { AbortError } from 'node-fetch';
+node_modules/node-fetch/README.md:	const response = await fetch('https://example.com', {signal: controller.signal});
+node_modules/node-fetch/README.md:See [test cases](https://github.com/node-fetch/node-fetch/blob/master/test/) for more examples.
+node_modules/node-fetch/README.md:### fetch(url[, options])
+node_modules/node-fetch/README.md:- `url` A string representing the URL for fetching
+node_modules/node-fetch/README.md:- `options` [Options](#fetch-options) for the HTTP(S) request
+node_modules/node-fetch/README.md:Perform an HTTP(S) fetch.
+node_modules/node-fetch/README.md:<a id="fetch-options"></a>
+node_modules/node-fetch/README.md:	// The following properties are node-fetch extensions
+node_modules/node-fetch/README.md:| `User-Agent`        | `node-fetch`                                           |
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://example.com');
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://example.com', {
+node_modules/node-fetch/README.md:The `redirect: 'manual'` option for node-fetch is different from the browser & specification, which
+node_modules/node-fetch/README.md:results in an [opaque-redirect filtered response](https://fetch.spec.whatwg.org/#concept-filtered-response-opaque-redirect).
+node_modules/node-fetch/README.md:node-fetch gives you the typical [basic filtered response](https://fetch.spec.whatwg.org/#concept-filtered-response-basic) instead.
+node_modules/node-fetch/README.md:import fetch from 'node-fetch';
+node_modules/node-fetch/README.md:const response = await fetch('https://httpbin.org/status/301', { redirect: 'manual' });
+node_modules/node-fetch/README.md:	const response2 = await fetch(locationURL, { redirect: 'manual' });
+node_modules/node-fetch/README.md:The following node-fetch extension properties are provided:
+node_modules/node-fetch/README.md:See [options](#fetch-options) for exact meaning of these extensions.
+node_modules/node-fetch/README.md:- `options` [Options](#fetch-options) for the HTTP(S) request
+node_modules/node-fetch/README.md:In most cases, directly `fetch(url, options)` is simpler than creating a `Request` object.
+node_modules/node-fetch/README.md:The following properties are not implemented in node-fetch at this moment:
+node_modules/node-fetch/README.md:Convenience property representing the response's type. node-fetch only supports `'default'` and `'error'` and does not make use of [filtered responses](https://fetch.spec.whatwg.org/#concept-filtered-response).
+node_modules/node-fetch/README.md:This class allows manipulating and iterating over a set of HTTP headers. All methods specified in the [Fetch Standard][whatwg-fetch] are implemented.
+node_modules/node-fetch/README.md:// Example adapted from https://fetch.spec.whatwg.org/#example-headers-class
+node_modules/node-fetch/README.md:import {Headers} from 'node-fetch';
+node_modules/node-fetch/README.md:Data are encapsulated in the `Body` object. Note that while the [Fetch Standard][whatwg-fetch] requires the property to always be a WHATWG `ReadableStream`, in node-fetch it is a Node.js [`Readable` stream][node-readable].
+node_modules/node-fetch/README.md:`fetch` comes with methods to parse `multipart/form-data` payloads as well as
+node_modules/node-fetch/README.md:import { Response } from 'node-fetch'
+node_modules/node-fetch/README.md:<a id="class-fetcherror"></a>
+node_modules/node-fetch/README.md:<small>_(node-fetch extension)_</small>
+node_modules/node-fetch/README.md:An operational error in the fetching process. See [ERROR-HANDLING.md][] for more info.
+node_modules/node-fetch/README.md:<small>_(node-fetch extension)_</small>
+node_modules/node-fetch/README.md:**Since `3.x` types are bundled with `node-fetch`, so you don't need to install any additional packages.**
+node_modules/node-fetch/README.md:npm install --save-dev @types/node-fetch@2.x
+node_modules/node-fetch/README.md:Thanks to [github/fetch](https://github.com/github/fetch) for providing a solid implementation reference.
+node_modules/node-fetch/README.md:[whatwg-fetch]: https://fetch.spec.whatwg.org/
+node_modules/node-fetch/README.md:[response-init]: https://fetch.spec.whatwg.org/#responseinit
+node_modules/node-fetch/README.md:[error-handling.md]: https://github.com/node-fetch/node-fetch/blob/master/docs/ERROR-HANDLING.md
+node_modules/node-fetch/@types/index.d.ts:} from 'fetch-blob/from.js';
+node_modules/node-fetch/@types/index.d.ts:	/** Node-fetch extension */
+node_modules/node-fetch/@types/index.d.ts:	// Node-fetch extensions to the whatwg/fetch spec
+node_modules/node-fetch/@types/index.d.ts:	 * Returns the redirect mode associated with request, which is a string indicating how redirects for the request will be handled during fetching. A request will follow redirects by default.
+node_modules/node-fetch/@types/index.d.ts:export default function fetch(url: URL | RequestInfo, init?: RequestInit): Promise<Response>;

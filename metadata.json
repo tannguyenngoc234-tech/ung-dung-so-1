@@ -1,0 +1,5 @@
+{
+  "name": "MathGenius - Trình Tạo Đề Toán THPT 2018",
+  "description": "Ứng dụng tạo câu hỏi trắc nghiệm Toán THPT theo chương trình GDPT 2018 với các định dạng: 4 lựa chọn, đúng/sai và trả lời ngắn. Hỗ trợ xuất file Word chuyên nghiệp.",
+  "requestFramePermissions": []
+}

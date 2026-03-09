@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathGenius - Trình Tạo Đề Toán THPT 2018</title>
+    <script>
+      (function() {
+        // Try to make window.fetch assignment safe if possible
+        try {
+          const originalFetch = window.fetch;
+          const desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.configurable && (!desc.writable || desc.set === undefined)) {
+            Object.defineProperty(window, 'fetch', {
+              get() { return originalFetch; },
+              set(v) { console.warn('Attempted to overwrite window.fetch, ignoring to prevent TypeError.'); },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch (e) {
+          console.warn('Could not redefine window.fetch:', e);
+        }
+
+        // Create a proxy for window to act as a safe global object
+        const safeGlobal = new Proxy(window, {
+          get(target, prop) {
+            // Special handling for fetch to ensure it's always bound correctly
+            if (prop === 'fetch') {
+              return window.fetch.bind(window);
+            }
+            // Return the global proxy itself for global names
+            if (prop === 'global' || prop === 'globalThis' || prop === 'self') {
+              return safeGlobal;
+            }
+            // Fallback to window properties
+            const val = target[prop];
+            if (typeof val === 'function') {
+              try {
+                return val.bind(target);
+              } catch (e) {
+                return val;
+              }
+            }
+            return val;
+          },
+          set(target, prop, value) {
+            // Prevent overwriting read-only properties like fetch on the global scope
+            if (prop === 'fetch') {
+              console.warn('Attempted to overwrite global fetch, ignoring to prevent TypeError.');
+              return true;
+            }
+            try {
+              // Only set if it's not a read-only property on window
+              const descriptor = Object.getOwnPropertyDescriptor(target, prop);
+              if (descriptor && !descriptor.writable && !descriptor.set) {
+                console.warn(`Attempted to overwrite read-only property ${String(prop)}, ignoring.`);
+                return true;
+              }
+              target[prop] = value;
+            } catch (e) {
+              console.warn(`Failed to set global property ${String(prop)}:`, e);
+            }
+            return true;
+          },
+          has(target, prop) {
+            return prop in target;
+          }
+        });
+
+        // Try to override globalThis and self to point to our proxy
+        try {
+          Object.defineProperty(window, 'globalThis', { get() { return safeGlobal; }, configurable: true });
+        } catch (e) {}
+        try {
+          Object.defineProperty(window, 'self', { get() { return safeGlobal; }, configurable: true });
+        } catch (e) {}
+
+        window.global = safeGlobal;
+        window.process = window.process || { 
+          env: { NODE_ENV: 'development' },
+          browser: true,
+          version: '',
+          nextTick: (cb) => setTimeout(cb, 0)
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
